@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pour Zack ❤️</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #8d345c;
+      background: linear-gradient(135deg, #ffe1ec, #fff0f5 50%, #ffd1e2);
+    }
+    .card {
+      position: relative;
+      z-index: 2;
+      width: min(90%, 430px);
+      padding: 38px 26px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,.85);
+      border-radius: 28px;
+      background: rgba(255,255,255,.72);
+      box-shadow: 0 18px 55px rgba(190, 83, 130, .18);
+      backdrop-filter: blur(8px);
+    }
+    .small { margin: 0 0 8px; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: #c16b91; }
+    h1 { margin: 0; font-size: clamp(30px, 8vw, 42px); color: #c34f80; }
+    .heart-button {
+      display: block;
+      margin: 28px auto 20px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      animation: beat 1.15s infinite;
+      filter: drop-shadow(0 10px 12px rgba(201, 67, 119, .25));
+    }
+    .heart { display: block; font-size: 105px; line-height: 1; }
+    .hint { margin: 0; color: #a75a7b; font-size: 15px; }
+    .message {
+      min-height: 78px;
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 18px;
+      background: #fff0f5;
+      color: #a53d6c;
+      font-size: 17px;
+      line-height: 1.5;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: .35s ease;
+    }
+    .message.show { opacity: 1; transform: translateY(0); }
+    .signature { margin: 18px 0 0; font-size: 13px; color: #c17a98; }
+    .floating-heart {
+      position: fixed;
+      bottom: -35px;
+      z-index: 1;
+      pointer-events: none;
+      animation: floatUp linear forwards;
+      opacity: .8;
+    }
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.12); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.08); }
+    }
+    @keyframes floatUp {
+      to { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <p class="small">Un petit quelque chose pour toi</p>
+    <h1>Pour Zack 💗</h1>
+
+    <button class="heart-button" id="heartButton" aria-label="Ouvrir mon message">
+      <span class="heart">❤️</span>
+    </button>
+
+    <p class="hint">Clique sur le cœur...</p>
+    <div class="message" id="message" aria-live="polite">
+      Tu rends mes journées plus belles. Je suis vraiment heureux de t'avoir dans ma vie. ❤️
+    </div>
+    <p class="signature">Fait avec tout mon amour ♡</p>
+  </main>
+
+  <script>
+    const button = document.getElementById("heartButton");
+    const message = document.getElementById("message");
+    let opened = false;
+
+    button.addEventListener("click", () => {
+      opened = !opened;
+      message.classList.toggle("show", opened);
+      button.querySelector(".heart").textContent = opened ? "💖" : "❤️";
+      if (opened) {
+        for (let i = 0; i < 12; i++) createHeart();
+      }
+    });
+
+    function createHeart() {
+      const heart = document.createElement("span");
+      heart.className = "floating-heart";
+      heart.textContent = ["💗", "💕", "💖", "♡"][Math.floor(Math.random() * 4)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (16 + Math.random() * 20) + "px";
+      heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+      document.body.appendChild(heart);
+      heart.addEventListener("animationend", () => heart.remove());
+    }
+
+    setInterval(() => {
+      if (Math.random() > 0.35) createHeart();
+    }, 1100);
+  </script>
+</body>
+</html>
